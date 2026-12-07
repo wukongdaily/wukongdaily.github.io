@@ -1,0 +1,85 @@
+name: Refresh repo stats
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"          # 每周一 09:00 (UTC+8)
+  workflow_dispatch: {}            # 允许手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch stars / forks / docker pulls
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 <<'PY'
+          import json, os, urllib.request
+
+          TOK = os.environ.get("GITHUB_TOKEN", "")
+          OWNER = "wukongdaily"
+
+          def gh(repo):
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{OWNER}/{repo}",
+                  headers={"User-Agent": "stats-bot",
+                           "Accept": "application/vnd.github+json",
+                           "Authorization": "Bearer " + TOK})
+              d = json.load(urllib.request.urlopen(req, timeout=30))
+              return int(d.get("stargazers_count", 0)), int(d.get("forks_count", 0))
+
+          def hub(img):
+              req = urllib.request.Request(
+                  f"https://hub.docker.com/v2/repositories/{img}",
+                  headers={"User-Agent": "stats-bot"})
+              d = json.load(urllib.request.urlopen(req, timeout=30))
+              return int(d.get("pull_count", 0))
+
+          path = "data/projects.json"
+          data = json.load(open(path, encoding="utf-8"))
+
+          for pr in data["projects"]:
+              s = f = 0
+              ok = False
+              for r in pr.get("repos", []):
+                  try:
+                      a, b = gh(r)
+                      s += a; f += b; ok = True
+                      print(f"  {r}: star={a} fork={b}")
+                  except Exception as e:
+                      print(f"  repo fail {r}: {e}")
+              if ok:                      # 抓取失败就不覆盖，避免清零
+                  pr["stars"], pr["forks"] = s, f
+              if pr.get("docker"):
+                  try:
+                      pr["pulls"] = hub(pr["docker"])
+                      print(f"  docker {pr['docker']}: pulls={pr['pulls']}")
+                  except Exception as e:
+                      print(f"  docker fail {pr['docker']}: {e}")
+
+          json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          open(path, "a", encoding="utf-8").write("\n")
+          print("projects.json updated")
+          PY
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/projects.json; then
+            git add data/projects.json
+            git commit -m "chore: refresh repo stats"
+            git push
+            echo "stats refreshed and pushed"
+          else
+            echo "no change"
+          fi

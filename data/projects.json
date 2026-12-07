@@ -3,47 +3,116 @@
     {
       "name": "盒子助手 boxadb",
       "desc": "轻量化网页版盒子助手，可视化 ADB 连接调试电视盒子。支持网页 / Docker / 飞牛 fnOS / iStoreOS 多种形态，覆盖 macOS、Windows、Linux。",
-      "tags": ["WebADB", "电视盒子", "Docker", "飞牛", "iStoreOS"],
+      "tags": [
+        "WebADB",
+        "电视盒子",
+        "Docker",
+        "飞牛",
+        "iStoreOS"
+      ],
       "links": {
         "github": "https://github.com/wukongdaily/boxadb",
         "demo": "https://wukongdaily.github.io/boxadb-home/"
       },
-      "stars": 579, "forks": 91, "pulls": 3336
+      "repos": [
+        "boxadb",
+        "boxadb-fnos",
+        "boxadb-istoreos",
+        "boxadb-ugos"
+      ],
+      "docker": "wukongdaily/boxadb",
+      "stars": 579,
+      "forks": 91,
+      "pulls": 3336
     },
     {
       "name": "ImmortalWrt-ImageBuilder",
       "desc": "一个工作流：快速构建可选 Docker、可选 1G~4G 固件大小的 ImmortalWrt，相当于云端 ImageBuilder，并支持按需集成第三方插件。",
-      "tags": ["ImmortalWrt", "固件构建", "GitHub Action"],
-      "links": { "github": "https://github.com/wukongdaily/ImmortalWrt-ImageBuilder" },
-      "stars": 2760, "forks": 9603
+      "tags": [
+        "ImmortalWrt",
+        "固件构建",
+        "GitHub Action"
+      ],
+      "links": {
+        "github": "https://github.com/wukongdaily/ImmortalWrt-ImageBuilder"
+      },
+      "repos": [
+        "ImmortalWrt-ImageBuilder"
+      ],
+      "stars": 2760,
+      "forks": 9603
     },
     {
       "name": "DockerTarBuilder",
       "desc": "一个工作流，可快速构建指定架构 / 平台的 Docker 镜像。",
-      "tags": ["Docker", "镜像构建", "GitHub Action"],
-      "links": { "github": "https://github.com/wukongdaily/DockerTarBuilder" },
-      "stars": 1839, "forks": 18907
+      "tags": [
+        "Docker",
+        "镜像构建",
+        "GitHub Action"
+      ],
+      "links": {
+        "github": "https://github.com/wukongdaily/DockerTarBuilder"
+      },
+      "repos": [
+        "DockerTarBuilder"
+      ],
+      "stars": 1839,
+      "forks": 18907
     },
     {
       "name": "GL-iNet 一键 iStoreOS 风格化",
       "desc": "让 GL-iNet 系列路由器在不刷机的前提下，一键变成 iStoreOS 风格界面。",
-      "tags": ["GL-iNet", "iStoreOS", "OpenWrt", "脚本"],
-      "links": { "github": "https://github.com/wukongdaily/gl-inet-onescript" },
-      "stars": 1578, "forks": 386
+      "tags": [
+        "GL-iNet",
+        "iStoreOS",
+        "OpenWrt",
+        "脚本"
+      ],
+      "links": {
+        "github": "https://github.com/wukongdaily/gl-inet-onescript"
+      },
+      "repos": [
+        "gl-inet-onescript"
+      ],
+      "stars": 1578,
+      "forks": 386
     },
     {
       "name": "tvhelper-docker",
       "desc": "用电脑、NAS 等一切能跑 Docker 的设备，作为电视盒子的 ADB 安装助手。",
-      "tags": ["Docker", "ADB", "电视盒子"],
-      "links": { "github": "https://github.com/wukongdaily/tvhelper-docker" },
-      "stars": 1096, "forks": 226, "pulls": 242640
+      "tags": [
+        "Docker",
+        "ADB",
+        "电视盒子"
+      ],
+      "links": {
+        "github": "https://github.com/wukongdaily/tvhelper-docker"
+      },
+      "repos": [
+        "tvhelper-docker"
+      ],
+      "docker": "wukongdaily/box",
+      "stars": 1096,
+      "forks": 226,
+      "pulls": 242640
     },
     {
       "name": "img-installer",
       "desc": "基于 Debian Live 系统制作的 img 镜像安装器，用 GitHub Actions 构建，已支持在 x86-64 设备上快速安装 armbian 与 OpenWrt。",
-      "tags": ["Debian", "armbian", "OpenWrt", "安装器"],
-      "links": { "github": "https://github.com/wukongdaily/img-installer" },
-      "stars": 708, "forks": 1046
+      "tags": [
+        "Debian",
+        "armbian",
+        "OpenWrt",
+        "安装器"
+      ],
+      "links": {
+        "github": "https://github.com/wukongdaily/img-installer"
+      },
+      "repos": [
+        "img-installer"
+      ],
+      "stars": 708,
+      "forks": 1046
     }
   ]
 }
