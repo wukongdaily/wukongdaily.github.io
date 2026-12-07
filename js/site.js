@@ -81,9 +81,9 @@ function renderBadges(site){
   el.innerHTML = site.badges.map(b=>`<span class="badge">${esc(b.label)} <b>${esc(b.value)}</b></span>`).join("");
 }
 
-const IC_STAR = '<svg class="mi" width="15" height="15" style="width:15px;height:15px" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.25.25 0 0 1 .233.165l1.81 5.54 5.83.08a.25.25 0 0 1 .14.427l-4.32 3.84 1.34 5.63a.25.25 0 0 1-.37.27L8 16.45l-4.94 2.82a.25.25 0 0 1-.37-.27l1.34-5.63L-.01 6.46a.25.25 0 0 1 .14-.427l5.83-.08L7.77.415A.25.25 0 0 1 8 .25z"/></svg>';
-const IC_FORK = '<svg class="mi" width="15" height="15" style="width:15px;height:15px" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0zm0 2.122a2.25 2.25 0 1 0-1.5 0v.878A2.25 2.25 0 0 0 5.75 8.5h1.5v2.128a2.251 2.251 0 1 0 1.5 0V8.5h1.5a2.25 2.25 0 0 0 2.25-2.25v-.878a2.25 2.25 0 1 0-1.5 0v.878a.75.75 0 0 1-.75.75h-4.5A.75.75 0 0 1 5 6.25v-.878zm3.75 7.378a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0zm3-8.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/></svg>';
-const IC_DOCKER = '<svg class="mi" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h2V9H4v2zm3 0h2V9H7v2zm3 0h2V9h-2v2zm3 0h2V9h-2v2zM7 6h2V4H7v2zm3 0h2V4h-2v2zm3 0h2V4h-2v2zm3 4h2c0-.6-.4-1-1-1h-1v1zM4 12c0 3.6 2.7 6.5 6.5 6.9 3.1.3 6-.7 8-3.1.4-.5.7-1.1.9-1.7.1-.4-.2-.6-.5-.5-.3.1-.6.1-.9.1-.6 0-.9-.4-.9-1v-.2H4z"/></svg>';
+const IC_STAR = '<svg class="mi" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 16 16" fill="#f6a821" aria-hidden="true"><path d="M8 .25a.25.25 0 0 1 .233.165l1.81 5.54 5.83.08a.25.25 0 0 1 .14.427l-4.32 3.84 1.34 5.63a.25.25 0 0 1-.37.27L8 16.45l-4.94 2.82a.25.25 0 0 1-.37-.27l1.34-5.63L-.01 6.46a.25.25 0 0 1 .14-.427l5.83-.08L7.77.415A.25.25 0 0 1 8 .25z"/></svg>';
+const IC_FORK = '<svg class="mi" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 16 16" fill="#2f80ed" aria-hidden="true"><path d="M5 4.5a1.5 1.5 0 1 0-1.5-1.5.75.75 0 0 1-1.5 0A3 3 0 0 1 5 4.49V6.5a2.5 2.5 0 0 0 2.5 2.5h1v1.51a3 3 0 1 1-1.5 0V9A2.5 2.5 0 0 1 5.5 6.5V4.49A3 3 0 0 1 5 4.5zm6 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12.5 6a3 3 0 0 1-1.5 5.59V9A2.5 2.5 0 0 0 8.5 6.5H7.5V4.49A3 3 0 1 1 9 4.5a1.5 1.5 0 1 0 1.5-1.5.75.75 0 0 1 1.5 0A3 3 0 0 1 12.5 6z"/></svg>';
+const IC_DOCKER = '<svg class="mi" width="17" height="17" style="width:17px;height:17px" viewBox="0 0 24 24" fill="#2496ed" aria-hidden="true"><path d="M13.98 12.01c.18 0 .34-.08.45-.22a.54.54 0 0 0 .1-.46.54.54 0 0 0-.55-.37c-.18 0-.34.08-.45.22a.54.54 0 0 0-.1.46c.06.19.25.37.55.37zm-2.6-1.85c.18 0 .34-.08.45-.22a.54.54 0 0 0 .1-.46.54.54 0 0 0-.55-.37c-.18 0-.34.08-.45.22a.54.54 0 0 0-.1.46c.06.19.25.37.55.37zm-2.6 0c.18 0 .34-.08.45-.22a.54.54 0 0 0 .1-.46.54.54 0 0 0-.55-.37c-.18 0-.34.08-.45.22a.54.54 0 0 0-.1.46c.06.19.25.37.55.37zm-2.6 0c.18 0 .34-.08.45-.22a.54.54 0 0 0 .1-.46.54.54 0 0 0-.55-.37c-.18 0-.34.08-.45.22a.54.54 0 0 0-.1.46c.06.19.25.37.55.37zm0-1.85c.18 0 .34-.08.45-.22a.54.54 0 0 0 .1-.46.54.54 0 0 0-.55-.37c-.18 0-.34.08-.45.22a.54.54 0 0 0-.1.46c.06.19.25.37.55.37zm2.6 0c.18 0 .34-.08.45-.22a.54.54 0 0 0 .1-.46.54.54 0 0 0-.55-.37c-.18 0-.34.08-.45.22a.54.54 0 0 0-.1.46c.06.19.25.37.55.37zm2.6 0c.18 0 .34-.08.45-.22a.54.54 0 0 0 .1-.46.54.54 0 0 0-.55-.37c-.18 0-.34.08-.45.22a.54.54 0 0 0-.1.46c.06.19.25.37.55.37zm0-1.85c.18 0 .34-.08.45-.22a.54.54 0 0 0 .1-.46.54.54 0 0 0-.55-.37c-.18 0-.34.08-.45.22a.54.54 0 0 0-.1.46c.06.19.25.37.55.37zm8.7 6.12c-.32-.25-1.06-.35-1.63-.28-.08-.25-.2-.57-.37-.87l-.14-.24-.25.2c-.3.24-.5.57-.58.9.23-.04.57-.07.84.12.26.18.37.48.44.71l.02.1c.13 1.03-.2 2.31-1.13 3.31-.87.94-2.06 1.44-3.53 1.44-2.9 0-4.62-1.78-5.24-3.53-.26-.72-.3-1.36-.28-1.78h1.6l.03-.13c.08-.42.08-.85 0-1.27l-.03-.14H3.3v-.62h1.2l.03-.13c.08-.42.08-.85 0-1.27l-.03-.14H3.3v-.62h1.2l.03-.13c.16-.84.63-1.6 1.4-2.25l.22-.18-.19-.21c-.5-.55-1.53-.8-2.37-.57l-.22.06-.06.22c-.16.64-.1 1.36.18 1.92l.07.13-.07.14c-.5 1.03-.32 2.13.13 2.88l.1.16-.02.19c-.1 1.36.27 2.7 1.05 3.78.94 1.29 2.4 2.05 4.1 2.13.13.01.25.01.38.01 1.5 0 2.86-.5 4.04-1.49.63-.53 1.16-1.2 1.58-1.98.13-.26.24-.52.34-.78.14.01.3.02.46.02.44 0 .9-.06 1.25-.23l.32-.16-.16-.32c-.12-.24-.35-.43-.63-.53z"/></svg>';
 const fmt = n => (n==null||isNaN(n)) ? "" : Number(n).toLocaleString("en-US");
 
 function projectCard(p){
@@ -93,16 +93,17 @@ function projectCard(p){
   }).filter(Boolean).join("");
   const tags = (p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
   let metrics = "";
-  if(p.stars!=null) metrics += `<span class="metric m-star" title="Star">${IC_STAR}${fmt(p.stars)}</span>`;
-  if(p.forks!=null) metrics += `<span class="metric m-fork" title="Fork">${IC_FORK}${fmt(p.forks)}</span>`;
-  if(p.pulls!=null) metrics += `<span class="metric m-docker" title="Docker 拉取">${IC_DOCKER}${fmt(p.pulls)}</span>`;
+  const MS = 'display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.86rem;font-weight:700;color:#5b4a37';
+  if(p.stars!=null) metrics += `<span class="metric" style="${MS}" title="Star">${IC_STAR}${fmt(p.stars)}</span>`;
+  if(p.forks!=null) metrics += `<span class="metric" style="${MS}" title="Fork">${IC_FORK}${fmt(p.forks)}</span>`;
+  if(p.pulls!=null) metrics += `<span class="metric" style="${MS}" title="Docker 拉取">${IC_DOCKER}${fmt(p.pulls)}</span>`;
   return `<article class="card">
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.desc)}</p>
     ${tags?`<div class="tags">${tags}</div>`:""}
     <div class="pcard-foot">
       ${links?`<div class="links">${links}</div>`:`<div class="links"><a class="muted">链接待补</a></div>`}
-      <div class="metrics">${metrics}</div>
+      <div class="metrics" style="display:inline-flex;gap:16px;align-items:center;margin-left:auto">${metrics}</div>
     </div>
   </article>`;
 }
