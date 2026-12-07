@@ -1,0 +1,220 @@
+/* 悟空的日常 · 公共脚本：注入头尾 + 读取 data/*.json 渲染
+   纯静态，无依赖。本地预览需用 http 服务打开（见 README），
+   直接双击 file:// 打开时 fetch 会被浏览器拦。 */
+
+const NAV = [
+  { href: "index.html",      key: "index",      label: "首页" },
+  { href: "projects.html",   key: "projects",   label: "开源项目" },
+  { href: "videos.html",     key: "videos",     label: "视频" },
+  { href: "resources.html",  key: "resources",  label: "资源下载" },
+];
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+async function loadJSON(file){
+  try{
+    const r = await fetch("data/" + file, { cache:"no-store" });
+    if(!r.ok) throw new Error(r.status);
+    return await r.json();
+  }catch(e){
+    console.warn("读取 data/"+file+" 失败：", e.message, "（请用本地 http 服务预览）");
+    return null;
+  }
+}
+
+/* ---------- Header / Footer ---------- */
+function renderHeader(active){
+  const links = NAV.map(n =>
+    `<a href="${n.href}" class="${n.key===active?'active':''}">${esc(n.label)}</a>`
+  ).join("");
+  const html = `
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img class="logo" id="brandLogo" src="assets/favicon.png" alt="悟空的日常">
+      <span id="brandName">悟空的日常</span>
+      <small id="brandTag">开源 · 视频</small>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+    <nav class="nav-links" id="navLinks">${links}
+      <a class="nav-cta" href="consulting.html">找我咨询</a>
+    </nav>
+  </div>`;
+  const el = document.getElementById("site-header");
+  if(el){ el.innerHTML = html; }
+  const tog = document.getElementById("navToggle");
+  if(tog) tog.onclick = () => document.getElementById("navLinks").classList.toggle("open");
+}
+
+function renderFooter(site){
+  const L = (site && site.links) || {};
+  const soc = [
+    L.bilibili ? { t:"B站", u:L.bilibili } : null,
+    L.github   ? { t:"GitHub", u:L.github } : null,
+    L.blog     ? { t:"博客", u:L.blog } : null,
+    L.store    ? { t:"微店", u:L.store } : null,
+    L.sponsor  ? { t:"赞助", u:L.sponsor } : null,
+  ].filter(Boolean).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join("");
+  const inner = NAV.map(n=>`<a href="${n.href}">${esc(n.label)}</a>`).join("");
+  const el = document.getElementById("site-footer");
+  if(!el) return;
+  el.innerHTML = `
+  <div class="wrap foot-inner">
+    <div>
+      <div class="brand" style="margin-bottom:8px"><img class="logo" src="assets/favicon.png" alt=""> ${esc(site?site.brand:'悟空的日常')}</div>
+      <nav class="fl">${inner}</nav>
+    </div>
+    <div style="text-align:right">
+      <nav class="fl">${soc}</nav>
+      <div class="cr">© ${new Date().getFullYear()} ${esc(site?site.brand:'悟空的日常')}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Renderers ---------- */
+function renderBadges(site){
+  const el = document.getElementById("heroBadges");
+  if(!el || !site || !site.badges) return;
+  el.innerHTML = site.badges.map(b=>`<span class="badge">${esc(b.label)} <b>${esc(b.value)}</b></span>`).join("");
+}
+
+function projectCard(p){
+  const links = Object.entries(p.links||{}).map(([k,u])=>{
+    const name = {github:"源码", demo:"在线/详情", docs:"文档", site:"官网", lanzo:"下载"}[k] || k;
+    return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${name} ↗</a>` : "";
+  }).filter(Boolean).join("");
+  const tags = (p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+  return `<article class="card">
+    ${p.stars!=null?`<span class="status live">★ ${esc(p.stars)}</span>`:""}
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.desc)}</p>
+    ${tags?`<div class="tags">${tags}</div>`:""}
+    ${links?`<div class="links">${links}</div>`:`<div class="links"><a class="muted">链接待补</a></div>`}
+  </article>`;
+}
+function renderProjects(elId, limit){
+  const el = document.getElementById(elId); if(!el) return;
+  loadJSON("projects.json").then(d=>{
+    if(!d){ el.innerHTML = `<div class="empty">数据未加载（请用本地 http 服务预览，或检查 data/projects.json）</div>`; return; }
+    let list = d.projects||[];
+    if(limit) list = list.slice(0,limit);
+    el.innerHTML = list.map(projectCard).join("");
+  });
+}
+
+function videoRow(v){
+  const cover = v.cover ? `<div class="ic" style="width:auto;height:auto;padding:0;overflow:hidden;flex:0 0 150px"><img src="${esc(v.cover)}" alt="" style="aspect-ratio:16/9;object-fit:cover"></div>` : `<div class="ic">▶</div>`;
+  const res = (v.resources||[]).map(r=>`<a class="btn primary" href="${esc(r.url)}" target="_blank" rel="noopener" style="padding:7px 13px;font-size:.85rem">${esc(r.label)} ↓</a>`).join("");
+  return `<div class="row" style="flex-wrap:wrap">
+    ${cover}
+    <div class="body">
+      <b>${esc(v.title)}</b>
+      <span>${esc(v.desc||"")}</span>
+      ${v.bvid?`<span class="mono" style="color:var(--muted);font-size:.78rem">${esc(v.bvid)}</span>`:""}
+    </div>
+    <div class="side" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      ${res}
+      ${v.url?`<a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">去 B站 ▶</a>`:""}
+    </div>
+  </div>`;
+}
+function renderVideos(elId, limit){
+  const el = document.getElementById(elId); if(!el) return;
+  loadJSON("videos.json").then(d=>{
+    if(!d){ el.innerHTML = `<div class="empty">数据未加载</div>`; return; }
+    let list = d.videos||[]; if(limit) list = list.slice(0,limit);
+    el.className = "grid"; el.style.gap = "14px"; el.style.gridTemplateColumns = "1fr";
+    el.innerHTML = list.map(videoRow).join("");
+  });
+}
+
+function videoCard(v){
+  const cover = v.cover
+    ? `<div class="thumb"><img src="${esc(v.cover)}" alt="" loading="lazy"></div>`
+    : `<div class="thumb"><div class="thumb-ph">▶</div></div>`;
+  const res = (v.resources||[]).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)} ↓</a>`).join("");
+  return `<article class="card vcard">
+    ${cover}
+    <h3>${esc(v.title)}</h3>
+    <div class="links"><a href="${esc(v.url)}" target="_blank" rel="noopener">▶ 观看</a>${res}</div>
+  </article>`;
+}
+function renderVideoGrid(elId, limit){
+  const el = document.getElementById(elId); if(!el) return;
+  loadJSON("videos.json").then(d=>{
+    if(!d){ el.innerHTML = `<div class="empty">数据未加载</div>`; return; }
+    let list = d.videos||[]; if(limit) list = list.slice(0,limit);
+    el.innerHTML = list.map(videoCard).join("");
+  });
+}
+
+function resourceRow(r){
+  return `<div class="row">
+    <div class="ic">${r.icon && /\.(png|jpe?g|webp|svg)$/i.test(r.icon) ? `<img src="${esc(r.icon)}" alt="" loading="lazy">` : esc(r.icon||"📦")}</div>
+    <div class="body">
+      <b>${esc(r.name)}</b>
+      <span>${esc(r.note||"")}</span>
+    </div>
+    <div class="side" style="display:flex;gap:10px;align-items:center">
+      ${r.tag?`<span class="tag">${esc(r.tag)}</span>`:""}
+      ${r.updated?`<span class="mono muted" style="font-size:.76rem">${esc(r.updated)}</span>`:""}
+      ${r.url?`<a class="btn primary" href="${esc(r.url)}" target="_blank" rel="noopener">${r.url.includes("bilibili.com")?"教程 ▶":(r.url.endsWith(".apk")?"APK 下载":"下载 ↓")}</a>`:""}
+    </div>
+  </div>`;
+}
+function resourceCard(r){
+  const icon = r.icon && /\.(png|jpe?g|webp|svg)$/i.test(r.icon)
+    ? `<img src="${esc(r.icon)}" alt="" loading="lazy">`
+    : `<span class="emoji">${esc(r.icon||"📦")}</span>`;
+  const label = !r.url ? "待补链接" : (r.url.includes("bilibili.com") ? "教程 ▶" : (r.url.endsWith(".apk") ? "APK 下载" : "下载 ↓"));
+  const btn = r.url
+    ? `<a class="btn primary rbtn" href="${esc(r.url)}" target="_blank" rel="noopener">${label}</a>`
+    : `<span class="btn rbtn rbtn-off">${label}</span>`;
+  return `<article class="card rcard">
+    <div class="ric">${icon}</div>
+    <b>${esc(r.name)}</b>
+    <div class="rd">${esc(r.note||"")}</div>
+    ${btn}
+  </article>`;
+}
+function renderResourcesGrid(elId){
+  const el = document.getElementById(elId); if(!el) return;
+  loadJSON("resources.json").then(d=>{
+    if(!d){ el.innerHTML = `<div class="empty">数据未加载</div>`; return; }
+    el.innerHTML = (d.resources||[]).map(resourceCard).join("");
+  });
+}
+
+function renderResources(elId){
+  const el = document.getElementById(elId); if(!el) return;
+  loadJSON("resources.json").then(d=>{
+    if(!d){ el.innerHTML = `<div class="empty">数据未加载</div>`; return; }
+    el.className = "grid"; el.style.gap = "12px"; el.style.gridTemplateColumns = "1fr";
+    el.innerHTML = (d.resources||[]).map(resourceRow).join("");
+  });
+}
+
+/* ---------- Boot ---------- */
+document.addEventListener("DOMContentLoaded", async ()=>{
+  const page = document.body.dataset.page || "index";
+  const site = await loadJSON("site.json");
+  renderHeader(page);
+  renderFooter(site);
+  if(site){
+    document.title = document.title || (site.brand);
+    renderBadges(site);
+    const h1 = document.getElementById("heroTitle");
+    if(h1 && site.hero){ h1.innerHTML = `${esc(site.hero.title1)}<span class="hl">${esc(site.hero.title2)}</span>`; }
+    const lead = document.getElementById("heroLead");
+    if(lead && site.hero){ lead.textContent = site.hero.lead; }
+  }
+  // page-specific mounts
+  if(document.getElementById("homeProjects")) renderProjects("homeProjects", 6);
+  if(document.getElementById("allProjects")) renderProjects("allProjects");
+  if(document.getElementById("homeVideos")) renderVideoGrid("homeVideos", 6);
+  if(document.getElementById("allVideos")) renderVideoGrid("allVideos");
+  if(document.getElementById("allResources")) renderResourcesGrid("allResources");
+});

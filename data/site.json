@@ -1,0 +1,23 @@
+{
+  "brand": "悟空的日常",
+  "logoText": "悟",
+  "tagline": "开源作者 · B站技术UP主",
+  "hero": {
+    "title1": "把折腾过的技术，",
+    "title2": "做成工具和视频",
+    "lead": "我是悟空的日常。这里汇总了我做过的项目、视频和给电视盒子 / 软路由 / NAS 玩家的配套资源。"
+  },
+  "badges": [
+    { "label": "开源项目", "value": "6+" },
+    { "label": "B站视频", "value": "持续更新" },
+    { "label": "技术方向", "value": "盒子 / 路由 / NAS" }
+  ],
+  "links": {
+    "bilibili": "https://space.bilibili.com/",
+    "github": "https://github.com/wukongdaily",
+    "blog": "https://wkdaily.cpolar.cn/",
+    "wechat": "",
+    "store": "",
+    "sponsor": ""
+  }
+}

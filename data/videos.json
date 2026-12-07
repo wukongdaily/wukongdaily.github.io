@@ -1,0 +1,46 @@
+{
+  "videos": [
+    {
+      "title": "Docker版本盒子助手来啦！！开源+多平台 适合任何NAS 群晖 绿联 飞牛 .. 皆可 支持无线配对",
+      "bvid": "BV1Bg1Ez7EUC",
+      "url": "https://www.bilibili.com/video/BV1Bg1Ez7EUC",
+      "cover": "assets/covers/BV1Bg1Ez7EUC.jpg",
+      "resources": []
+    },
+    {
+      "title": "重大更新｜盒子助手飞牛原生版 | 已开源 不用网页 打开即用 绿联版在路上",
+      "bvid": "BV1e4sp6nETW",
+      "url": "https://www.bilibili.com/video/BV1e4sp6nETW",
+      "cover": "assets/covers/BV1e4sp6nETW.jpg",
+      "resources": []
+    },
+    {
+      "title": "我把盒子助手做成了网页版，已开源，Windows、 Mac、Linux 都能用。飞牛版在路上",
+      "bvid": "BV1RwsG6dEd9",
+      "url": "https://www.bilibili.com/video/BV1RwsG6dEd9",
+      "cover": "assets/covers/BV1RwsG6dEd9.jpg",
+      "resources": []
+    },
+    {
+      "title": "电视盒子还能换桌面？用千问办公 AI 跑通 CleanYourTV 项目 还你干净桌面",
+      "bvid": "BV1AfxW63EMp",
+      "url": "https://www.bilibili.com/video/BV1AfxW63EMp",
+      "cover": "assets/covers/BV1AfxW63EMp.jpg",
+      "resources": []
+    },
+    {
+      "title": "飞牛EVO4 Pro 实测：转码、AI 办公、素材管理，一台全搞定？",
+      "bvid": "BV14AnR6HEW7",
+      "url": "https://www.bilibili.com/video/BV14AnR6HEW7",
+      "cover": "assets/covers/BV14AnR6HEW7.jpg",
+      "resources": []
+    },
+    {
+      "title": "别再自己折腾本地 AI 了，这台 NAS 开箱就能用",
+      "bvid": "BV1xNaP6MEac",
+      "url": "https://www.bilibili.com/video/BV1xNaP6MEac",
+      "cover": "assets/covers/BV1xNaP6MEac.jpg",
+      "resources": []
+    }
+  ]
+}

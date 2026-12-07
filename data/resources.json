@@ -1,0 +1,22 @@
+{
+  "resources": [
+    { "icon": "assets/icons/01.png", "name": "让谷歌商店图标外显", "tag": "Google TV", "note": "专为 Google TV 设计", "url": "https://wwyc.lanzouq.com/playicon" },
+    { "icon": "assets/icons/02.png", "name": "一键清理内存和垃圾", "tag": "清理", "note": "快速清理内存和残余文件", "url": "https://wwyc.lanzouq.com/iEqXS2ywlibe" },
+    { "icon": "assets/icons/03.png", "name": "Emby 播放器", "tag": "播放器", "note": "for Android TV", "url": "https://wwyc.lanzouq.com/i7hwn384plda" },
+    { "icon": "assets/icons/04.png", "name": "Yamby", "tag": "播放器", "note": "Emby 播放器", "url": "https://wwyc.lanzouq.com/iHjWD3c1seji" },
+    { "icon": "assets/icons/05.png", "name": "Downloader", "tag": "下载", "note": "利用数字分享码模拟浏览器访问，下载地址 140611", "url": "https://wwyc.lanzouq.com/iV6gH2ggbt0f" },
+    { "icon": "assets/icons/06.png", "name": "XAPK 安装器", "tag": "安装", "note": "用于 Sony 电视安装 xapk，比如 HBO MAX", "url": "https://wwyc.lanzouq.com/itUpo2gln3ja" },
+    { "icon": "assets/icons/07.png", "name": "文件管理器+", "tag": "文件", "note": "电视 / 盒子必备", "url": "https://wwyc.lanzouq.com/ikoqp2gjllyj" },
+    { "icon": "assets/icons/08.png", "name": "Sony 电视换桌面教程", "tag": "桌面", "note": "原理是安装第三方桌面后禁用系统桌面", "url": "https://www.bilibili.com/video/BV1jF411c7rq/" },
+    { "icon": "assets/icons/09.png", "name": "Kill Launcher APK", "tag": "桌面", "note": "平替 Sony 电视桌面", "url": "https://wwyc.lanzouq.com/i6iCh3c1r4eh" },
+    { "icon": "assets/icons/10.png", "name": "EmotnUI", "tag": "桌面", "note": "第三方桌面，Sony 可用，原生安卓 TV 可用", "url": "https://wwyc.lanzouq.com/ijEzs2ggd9re" },
+    { "icon": "assets/icons/11.png", "name": "EmotnStore", "tag": "应用商店", "note": "第三方应用商店", "url": "https://wwyc.lanzouq.com/i2g6R2glo0cb" },
+    { "icon": "assets/icons/12.png", "name": "TVBox", "tag": "影视", "note": "内置 20 个源", "url": "https://wwl.lanzouq.com/mytvbox" },
+    { "icon": "assets/icons/13.png", "name": "电视订阅助手", "tag": "订阅", "note": "为电视盒子导入订阅", "url": "https://wwyc.lanzouq.com/iyvDk0w6axbi" },
+    { "icon": "assets/icons/14.png", "name": "安卓系统切换到 CE", "tag": "系统", "note": "利用 ADB 将系统切换到 U 盘的 CoreELEC 系统", "url": "https://wwyc.lanzouq.com/iJBwz2ggfj2b" },
+    { "icon": "assets/icons/15.png", "name": "原生设置", "tag": "系统", "note": "帮助国产盒子进入原生系统设置界面", "url": "https://wwyc.lanzouq.com/settings" },
+    { "icon": "assets/icons/16.png", "name": "开发者选项", "tag": "系统", "note": "帮助当贝盒子或其他国产盒子进入开发者选项", "url": "https://wwyc.lanzouq.com/devoptions" },
+    { "icon": "assets/icons/17.png", "name": "YT", "tag": "视频", "note": "YouTube 官方原版，无需框架，20.45.34", "url": "https://github.com/wkccd/storage/releases/download/apks/Y.apk" },
+    { "icon": "assets/icons/18.png", "name": "遥控助手安卓手机版", "tag": "遥控", "note": "v1.8 封板（推荐用 Docker 版本盒子助手）", "url": "https://www.lanzoup.com/iBinlxpfi5g" }
+  ]
+}
