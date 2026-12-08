@@ -147,7 +147,7 @@ function videoCard(v){
     ? `<div class="thumb"><img src="${esc(v.cover)}" alt="" loading="lazy"></div>`
     : `<div class="thumb"><div class="thumb-ph">▶</div></div>`;
   const res = (v.resources||[]).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)} ↓</a>`).join("");
-  return `<article class="card vcard">
+  return `<article class="card vcard" data-href="${esc(v.url||"#")}">
     ${cover}
     <h3>${esc(v.title)}</h3>
     <div class="links"><a href="${esc(v.url)}" target="_blank" rel="noopener">▶ 观看</a>${res}</div>
@@ -159,6 +159,13 @@ function renderVideoGrid(elId, limit){
     if(!d){ el.innerHTML = `<div class="empty">数据未加载</div>`; return; }
     let list = d.videos||[]; if(limit) list = list.slice(0,limit);
     el.innerHTML = list.map(videoCard).join("");
+    // 整卡可点跳视频；点内部链接(观看/资源)时不重复触发
+    el.addEventListener("click", e=>{
+      if(e.target.closest("a")) return;
+      const card = e.target.closest(".vcard");
+      const href = card && card.dataset.href;
+      if(href && href !== "#") window.open(href, "_blank", "noopener");
+    });
   });
 }
 
