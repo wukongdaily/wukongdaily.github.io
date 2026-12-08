@@ -2,6 +2,8 @@
    纯静态，无依赖。本地预览需用 http 服务打开（见 README），
    直接双击 file:// 打开时 fetch 会被浏览器拦。 */
 
+const CLARITY_ID = "zpmo6uoe85";   // Microsoft Clarity「名片站」独立项目
+
 const NAV = [
   { href: "index.html",      key: "index",      label: "首页" },
   { href: "projects.html",   key: "projects",   label: "开源项目" },
@@ -206,9 +208,20 @@ function renderResources(elId){
   });
 }
 
+/* ---------- Clarity 访问量统计 ---------- */
+function initClarity(){
+  if(!CLARITY_ID) return;
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r); t.async=1; t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", CLARITY_ID);
+}
+
 /* ---------- Boot ---------- */
 document.addEventListener("DOMContentLoaded", async ()=>{
   const page = document.body.dataset.page || "index";
+  initClarity();
   const site = await loadJSON("site.json");
   renderHeader(page);
   renderFooter(site);
