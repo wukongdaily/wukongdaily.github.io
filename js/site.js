@@ -87,25 +87,22 @@ const IC_DOCKER = '<span class="mi" style="width:16px;height:16px;font-size:15px
 const fmt = n => (n==null||isNaN(n)) ? "" : Number(n).toLocaleString("en-US");
 
 function projectCard(p){
-  const links = Object.entries(p.links||{}).map(([k,u])=>{
-    const name = {github:"源码", demo:"在线/详情", docs:"文档", site:"官网", lanzo:"下载"}[k] || k;
-    return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${name} ↗</a>` : "";
-  }).filter(Boolean).join("");
+  const href = (p.links && (p.links.github || Object.values(p.links)[0])) || "#";
   const tags = (p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
   let metrics = "";
   const MS = 'display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.86rem;font-weight:700;color:#5b4a37';
   if(p.stars!=null) metrics += `<span class="metric" style="${MS}" title="Star">${IC_STAR}${fmt(p.stars)}</span>`;
   if(p.forks!=null) metrics += `<span class="metric" style="${MS}" title="Fork">${IC_FORK}${fmt(p.forks)}</span>`;
   if(p.pulls!=null) metrics += `<span class="metric" style="${MS}" title="Docker 拉取">${IC_DOCKER}${fmt(p.pulls)}</span>`;
-  return `<article class="card">
+  return `<a class="card pcard" href="${esc(href)}" target="_blank" rel="noopener">
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.desc)}</p>
     ${tags?`<div class="tags">${tags}</div>`:""}
     <div class="pcard-foot">
-      ${links?`<div class="links">${links}</div>`:`<div class="links"><a class="muted">链接待补</a></div>`}
+      <span class="phint">源码 ↗</span>
       <div class="metrics" style="display:inline-flex;gap:16px;align-items:center;margin-left:auto">${metrics}</div>
     </div>
-  </article>`;
+  </a>`;
 }
 function renderProjects(elId, limit){
   const el = document.getElementById(elId); if(!el) return;
