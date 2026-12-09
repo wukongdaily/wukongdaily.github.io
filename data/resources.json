@@ -36,6 +36,14 @@
       "url": "https://wwyc.lanzouq.com/playicon"
     },
     {
+      "icon": "assets/icons/mix-apps.png",
+      "name": "MIX APPS",
+      "tag": "系统",
+      "note": "原生安卓下显示全部 APP；XAPK 用盒子助手安装",
+      "noteHtml": "原生安卓下显示全部 APP；XAPK 用 <a class=\"inlink\" href=\"https://wukongdaily.github.io/boxadb-home/?utm_source=githubio\" target=\"_blank\" rel=\"noopener\">盒子助手</a> 安装",
+      "url": "https://wwbwc.lanzouq.com/is8TO4j3lgsh"
+    },
+    {
       "icon": "assets/icons/one-clean.png",
       "name": "一键清理内存和垃圾",
       "tag": "清理",
@@ -62,6 +70,13 @@
       "tag": "下载",
       "note": "利用数字分享码模拟浏览器访问，下载地址 140611",
       "url": "https://wwyc.lanzouq.com/iV6gH2ggbt0f"
+    },
+    {
+      "icon": "assets/icons/easy-installer.png",
+      "name": "U盘安装器",
+      "tag": "安装",
+      "note": "Easy-Installer：读取 U 盘中的 APK，插上就装",
+      "url": "https://wwbwc.lanzouq.com/iLLc34j3kcuj"
     },
     {
       "icon": "assets/icons/06.png",
