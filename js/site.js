@@ -194,7 +194,7 @@ function resourceCard(r){
   return `<article class="card rcard">
     <div class="ric">${icon}</div>
     <b>${esc(r.name)}</b>
-    <div class="rd">${esc(r.note||"")}</div>
+    <div class="rd">${r.noteHtml || esc(r.note||"")}</div>
     ${btn}
   </article>`;
 }

@@ -394,3 +394,7 @@ a.pcard:hover .phint{color:var(--ember)}
 /* 页头标题行：标题左、操作按钮右 */
 .page-head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .page-head-row .h-title{margin:0}
+
+/* 介绍内联超链接 */
+.rd a.inlink{color:var(--amber);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.rd a.inlink:hover{color:var(--ember)}
