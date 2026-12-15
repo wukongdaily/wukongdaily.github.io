@@ -57,6 +57,7 @@ function renderHeader(active){
 function renderFooter(site){
   const L = (site && site.links) || {};
   const soc = [
+    L.youtube  ? { t:"YouTube", u:L.youtube } : null,
     L.bilibili ? { t:"B站", u:L.bilibili } : null,
     L.github   ? { t:"GitHub", u:L.github } : null,
     L.blog     ? { t:"博客", u:L.blog } : null,

@@ -8,11 +8,21 @@
     "lead": "我是悟空的日常。这里汇总了我做过的项目、视频和给电视盒子 / 软路由 / NAS 玩家的配套资源。"
   },
   "badges": [
-    { "label": "开源项目", "value": "6+" },
-    { "label": "B站视频", "value": "持续更新" },
-    { "label": "技术方向", "value": "盒子 / 路由 / NAS" }
+    {
+      "label": "开源项目",
+      "value": "6+"
+    },
+    {
+      "label": "B站视频",
+      "value": "持续更新"
+    },
+    {
+      "label": "技术方向",
+      "value": "盒子 / 路由 / NAS"
+    }
   ],
   "links": {
+    "youtube": "https://www.youtube.com/@wukongdaily",
     "bilibili": "https://space.bilibili.com/250915741/upload/video",
     "github": "https://github.com/wukongdaily",
     "blog": "https://wkdaily.cpolar.cn/",
