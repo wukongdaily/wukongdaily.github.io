@@ -36,6 +36,13 @@
       "url": "https://wwyc.lanzouq.com/playicon"
     },
     {
+      "name": "Orz 浏览器",
+      "tag": "浏览器",
+      "note": "tv用的浏览器",
+      "url": "https://wwbwc.lanzouq.com/idzLi2gpwnba",
+      "icon": "assets/icons/orz.png"
+    },
+    {
       "icon": "assets/icons/mix-apps.png",
       "name": "MIX APPS",
       "tag": "系统",
