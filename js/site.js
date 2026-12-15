@@ -38,7 +38,10 @@ function renderHeader(active){
     <a class="brand" href="index.html">
       <img class="logo" id="brandLogo" src="assets/favicon.png" alt="悟空的日常">
       <span id="brandName">悟空的日常</span>
-      <small id="brandTag">开源 · 视频</small>
+      <button id="langBtn" class="lang-btn" title="切换繁体 / 简体" aria-label="切换繁体简体">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>
+        <span id="langLabel">简</span>
+      </button>
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
     <nav class="nav-links" id="navLinks">${links}
@@ -215,6 +218,59 @@ function renderResources(elId){
   });
 }
 
+/* ---------- 简体 / 繁体切换 ---------- */
+let LANG = "cn";
+try{
+  const saved=localStorage.getItem("wk-lang");
+  if(saved==="tw"||saved==="cn"){ LANG=saved; }          // 用户手动选过，优先记住
+  else{                                                    // 否则按系统/浏览器语言自动判定
+    const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||navigator.userLanguage||""]);
+    LANG = langs.some(l=>/^(zh-(tw|hk|mo)|zh-hant)/i.test(l||"")) ? "tw" : "cn";
+  }
+}catch(e){}
+const _origMap = new WeakMap();
+let _wordRE = null;
+function _buildWordRE(){
+  const w = (window.S2T_WORDS)||{};
+  const keys = Object.keys(w).sort((a,b)=>b.length-a.length);
+  _wordRE = keys.length ? new RegExp(keys.join("|"),"g") : null;
+}
+function convertTW(s){
+  if(_wordRE) s = s.replace(_wordRE, m=>S2T_WORDS[m]);
+  const ch = (window.S2T_CHAR)||{};
+  let r=""; for(const c of s){ r += (ch[c]||c); }
+  return r;
+}
+function applyLang(){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+  let n;
+  while((n=walker.nextNode())){
+    const p=n.parentElement;
+    if(!p || p.closest("script,style,#langBtn")) continue;
+    if(!_origMap.has(n)) _origMap.set(n,n.nodeValue);
+    const orig=_origMap.get(n);
+    n.nodeValue = LANG==="tw" ? convertTW(orig) : orig;
+  }
+}
+function updateLangBtn(){
+  const lab=document.getElementById("langLabel");
+  if(lab) lab.textContent = LANG==="tw" ? "繁" : "简";
+  const btn=document.getElementById("langBtn");
+  if(btn) btn.classList.toggle("on", LANG==="tw");
+}
+function toggleLang(){
+  LANG = LANG==="tw" ? "cn" : "tw";
+  try{ localStorage.setItem("wk-lang",LANG); }catch(e){}
+  applyLang(); updateLangBtn();
+}
+function initLang(){
+  _buildWordRE(); applyLang(); updateLangBtn();
+  const btn=document.getElementById("langBtn");
+  if(btn) btn.addEventListener("click", toggleLang);
+  const mo=new MutationObserver(()=>applyLang());
+  mo.observe(document.body,{childList:true,subtree:true});
+}
+
 /* ---------- Clarity 访问量统计 ---------- */
 function initClarity(){
   if(!CLARITY_ID) return;
@@ -246,4 +302,5 @@ document.addEventListener("DOMContentLoaded", async ()=>{
   if(document.getElementById("homeVideos")) renderVideoGrid("homeVideos", 6);
   if(document.getElementById("allVideos")) renderVideoGrid("allVideos");
   if(document.getElementById("allResources")) renderResourcesGrid("allResources");
+  initLang();
 });

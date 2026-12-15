@@ -398,3 +398,15 @@ a.pcard:hover .phint{color:var(--ember)}
 /* 介绍内联超链接 */
 .rd a.inlink{color:var(--amber);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .rd a.inlink:hover{color:var(--ember)}
+
+/* 简/繁切换按钮（替换原「开源 · 视频」位置） */
+.lang-btn{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:3px 8px;
+  font-family:var(--sans);font-size:.78rem;font-weight:700;color:var(--text-2);
+  background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+  box-shadow:2px 2px 0 var(--line);cursor:pointer;line-height:1;transition:.12s;vertical-align:middle}
+.lang-btn svg{display:block;stroke:currentColor}
+.lang-btn:hover{color:var(--amber);border-color:var(--amber-dim);box-shadow:2px 2px 0 var(--amber-dim)}
+.lang-btn:active{transform:translate(2px,2px);box-shadow:none}
+.lang-btn.on{color:#fff;background:var(--amber-2);border-color:var(--amber);box-shadow:2px 2px 0 var(--amber)}
+.lang-btn.on svg{stroke:#fff}
+@media (max-width:680px){.lang-btn{margin-left:8px;font-size:.72rem;padding:2px 6px}}
