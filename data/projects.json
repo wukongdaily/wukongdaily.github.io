@@ -21,9 +21,9 @@
         "boxadb-ugos"
       ],
       "docker": "wukongdaily/boxadb",
-      "stars": 615,
-      "forks": 121,
-      "pulls": 6178
+      "stars": 630,
+      "forks": 122,
+      "pulls": 7623
     },
     {
       "name": "ImmortalWrt-ImageBuilder",
@@ -39,8 +39,8 @@
       "repos": [
         "ImmortalWrt-ImageBuilder"
       ],
-      "stars": 2769,
-      "forks": 9608
+      "stars": 2773,
+      "forks": 9627
     },
     {
       "name": "DockerTarBuilder",
@@ -56,8 +56,8 @@
       "repos": [
         "DockerTarBuilder"
       ],
-      "stars": 1843,
-      "forks": 18908
+      "stars": 1844,
+      "forks": 18902
     },
     {
       "name": "GL-iNet 一键 iStoreOS 风格化",
@@ -74,8 +74,8 @@
       "repos": [
         "gl-inet-onescript"
       ],
-      "stars": 1585,
-      "forks": 386
+      "stars": 1592,
+      "forks": 388
     },
     {
       "name": "tvhelper-docker",
@@ -94,7 +94,7 @@
       "docker": "wukongdaily/box",
       "stars": 1095,
       "forks": 227,
-      "pulls": 245301
+      "pulls": 246973
     },
     {
       "name": "img-installer",
@@ -111,8 +111,8 @@
       "repos": [
         "img-installer"
       ],
-      "stars": 708,
-      "forks": 1050
+      "stars": 706,
+      "forks": 1048
     }
   ]
 }
