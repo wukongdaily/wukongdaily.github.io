@@ -15,11 +15,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 说明:upload 与 deploy 必须拆成两个 job。
+  # 同 job 内背靠背执行会命中 actions/deploy-pages#451 的
+  # artifact 元数据一致性竞态(Found 0 artifact(s) / 重跑变 Multiple)。
   refresh:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
 
@@ -93,12 +93,21 @@ jobs:
             echo "no change"
           fi
 
-      - name: Deploy to Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "."
 
-      - id: deployment
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v5
