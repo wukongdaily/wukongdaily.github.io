@@ -21,9 +21,9 @@
         "boxadb-ugos"
       ],
       "docker": "wukongdaily/boxadb",
-      "stars": 641,
+      "stars": 642,
       "forks": 125,
-      "pulls": 8998
+      "pulls": 9354
     },
     {
       "name": "ImmortalWrt-ImageBuilder",
@@ -57,7 +57,7 @@
         "DockerTarBuilder"
       ],
       "stars": 1847,
-      "forks": 18878
+      "forks": 18872
     },
     {
       "name": "GL-iNet 一键 iStoreOS 风格化",
@@ -94,7 +94,7 @@
       "docker": "wukongdaily/box",
       "stars": 1096,
       "forks": 227,
-      "pulls": 248795
+      "pulls": 249288
     },
     {
       "name": "img-installer",
@@ -111,7 +111,7 @@
       "repos": [
         "img-installer"
       ],
-      "stars": 709,
+      "stars": 706,
       "forks": 1050
     }
   ]
