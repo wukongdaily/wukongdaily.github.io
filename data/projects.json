@@ -23,7 +23,7 @@
       "docker": "wukongdaily/boxadb",
       "stars": 642,
       "forks": 125,
-      "pulls": 9354
+      "pulls": 9356
     },
     {
       "name": "ImmortalWrt-ImageBuilder",
@@ -74,7 +74,7 @@
       "repos": [
         "gl-inet-onescript"
       ],
-      "stars": 1603,
+      "stars": 1604,
       "forks": 389
     },
     {
@@ -94,7 +94,7 @@
       "docker": "wukongdaily/box",
       "stars": 1096,
       "forks": 227,
-      "pulls": 249288
+      "pulls": 249289
     },
     {
       "name": "img-installer",
