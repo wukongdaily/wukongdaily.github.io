@@ -1,8 +1,0 @@
-{
-  "version": "2026.12.31-r38",
-  "note": "测试横幅（实际仍是 r35 包，覆盖安装安全）",
-  "ipk_arm64": "https://raw.githubusercontent.com/wukongdaily/store/master/run/arm64/luci-app-run/luci-app-run_2026.12.31_all-r35.ipk",
-  "ipk_x86": "https://raw.githubusercontent.com/wukongdaily/store/master/run/x86/luci-app-run/luci-app-run_2026.12.31_all-r35.ipk",
-  "apk_arm64": "https://raw.githubusercontent.com/wukongdaily/apk/master/run/arm64/luci-app-run/luci-app-run-2026.12.31-r35.apk",
-  "apk_x86": "https://raw.githubusercontent.com/wukongdaily/apk/master/run/x86/luci-app-run/luci-app-run-2026.12.31-r35.apk"
-}
